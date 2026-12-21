@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FitCoach AI
 
-## Getting Started
+[Open the demo](https://fitness-chatbot-ten.vercel.app) · [Chat interface](src/app/components/ChatInterface.tsx) · [API route](src/app/api/chat/route.ts) · [PDF generator](src/app/utils/generateReport.ts)
 
-First, run the development server:
+Ask a fitness question in a browser and export a report. The Next.js route calls Gemini on the server and retries temporary provider failures.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```mermaid
+flowchart LR
+    Chat[React chat] --> API[Next.js route]
+    API --> Gemini
+    Chat --> PDF[jsPDF report]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Use Node.js 22, npm and a Gemini API key. In the project root create `.env.local` and set `GEMINI_API_KEY`. Keep the key server-side and out of version control.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm ci
+npm run dev
+```
 
-## Learn More
+Open `http://localhost:3000`. Restart the development server after changing environment variables.
 
-To learn more about Next.js, take a look at the following resources:
+## Verification and limits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run `npm run lint` and `npm run build`. Ask for a short sample routine with fictional preferences, then open the exported PDF and compare it with the session. If replies fail, check provider quota and model availability.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Prompts are processed by an external service. Avoid personal health data. Generated responses are general information and cannot assess injuries or medical conditions.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Individual project by Marella Venkata Deepak.
